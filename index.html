@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitSignal</title>
+<style>
+  body { font-family:sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:2rem; }
+  h1{font-size:2rem;} p{color:#555;} input{margin:0.5rem 0; padding:0.8rem; width:300px;} button{padding:0.8rem 2rem;} .result{margin-top:2rem; max-width:400px; background:#f9f9f9; padding:1rem; border-radius:5px;}
+</style>
+</head>
+<body>
+<h1>FitSignal</h1>
+<p>Dress for the impression you want to make</p>
+
+<input id="situation" placeholder="Where are you going?">
+<input id="impression" placeholder="How do you want to come across?">
+<button onclick="generateOutfit()">Generate outfit</button>
+
+<div class="result" id="result"></div>
+
+<script>
+async function generateOutfit(){
+  const situation = document.getElementById('situation').value;
+  const impression = document.getElementById('impression').value;
+  const resultDiv = document.getElementById('result');
+  resultDiv.textContent = "Thinking...";
+  
+  const res = await fetch('/api/generate', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({situation,impression})
+  });
+  
+  const data = await res.json();
+  resultDiv.textContent = data.result;
+}
+</script>
+</body>
+</html>
